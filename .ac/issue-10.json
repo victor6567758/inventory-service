@@ -1,0 +1,17 @@
+{
+  "issue": 10,
+  "acceptance_criteria": [
+    {
+      "id": "AC-1",
+      "text": "GET /items/{id} returns the item as JSON with status 200 when it exists"
+    },
+    {
+      "id": "AC-2",
+      "text": "GET /items/{id} returns status 404 when no item has that id"
+    },
+    {
+      "id": "AC-3",
+      "text": "GET /items/{id} returns status 422 when the id is not an integer"
+    }
+  ]
+}
