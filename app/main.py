@@ -1,4 +1,4 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException, Path
 
 from app.schemas import Item, ItemCreate
 from app.store import store
@@ -14,3 +14,11 @@ def create_item(data: ItemCreate) -> Item:
 @app.get("/items", response_model=list[Item])
 def list_items() -> list[Item]:
     return store.list_all()
+
+
+@app.get("/items/{id}", response_model=Item)
+def get_item(id: int = Path(..., title="Item ID")) -> Item:
+    item = store.get(id)
+    if item is None:
+        raise HTTPException(status_code=404, detail="Item not found")
+    return item
