@@ -9,3 +9,6 @@ class ItemCreate(BaseModel):
 
 class Item(ItemCreate):
     id: int
+
+class ItemAdjust(BaseModel):
+    delta: int

@@ -1,6 +1,6 @@
 from fastapi import FastAPI, HTTPException, Path
 
-from app.schemas import Item, ItemCreate
+from app.schemas import Item, ItemAdjust, ItemCreate
 from app.store import store
 
 app = FastAPI(title="Inventory Service")
@@ -22,3 +22,17 @@ def get_item(id: int = Path(..., title="Item ID")) -> Item:
     if item is None:
         raise HTTPException(status_code=404, detail="Item not found")
     return item
+
+
+@app.post("/items/{id}/adjust", response_model=Item)
+def adjust_item_stock(id: int = Path(..., title="Item ID"), delta: ItemAdjust = None) -> Item:
+    item = store.get(id)
+    if item is None:
+        raise HTTPException(status_code=404, detail="Item not found")
+    
+    new_quantity = item.quantity + delta.delta
+    if new_quantity < 0:
+        raise HTTPException(status_code=409, detail="Adjustment would make quantity negative")
+    
+    updated_item = store.update_quantity(id, new_quantity)
+    return updated_item

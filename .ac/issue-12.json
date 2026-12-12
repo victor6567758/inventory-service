@@ -1,0 +1,21 @@
+{
+  "issue": 12,
+  "acceptance_criteria": [
+    {
+      "id": "AC-1",
+      "text": "POST /items/{id}/adjust with {\"delta\": 5} increases the quantity by 5 and returns the updated item"
+    },
+    {
+      "id": "AC-2",
+      "text": "A negative delta decreases the quantity"
+    },
+    {
+      "id": "AC-3",
+      "text": "If the adjustment would make the quantity negative, return status 409 and leave the quantity unchanged"
+    },
+    {
+      "id": "AC-4",
+      "text": "Adjusting an unknown item returns status 404"
+    }
+  ]
+}
