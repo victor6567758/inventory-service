@@ -24,5 +24,13 @@ class InventoryStore:
         self._items.clear()
         self._next_id = 1
 
+    def update_quantity(self, item_id: int, new_quantity: int) -> Item:
+        item = self.get(item_id)
+        if item is None:
+            raise ValueError("Item not found")
+        
+        item.quantity = new_quantity
+        return item
+
 
 store = InventoryStore()
