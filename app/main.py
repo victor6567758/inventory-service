@@ -1,4 +1,4 @@
-from fastapi import FastAPI, HTTPException, Path
+from fastapi import FastAPI, HTTPException, Path, Query
 
 from app.schemas import Item, ItemAdjust, ItemCreate
 from app.store import store
@@ -12,8 +12,11 @@ def create_item(data: ItemCreate) -> Item:
 
 
 @app.get("/items", response_model=list[Item])
-def list_items() -> list[Item]:
-    return store.list_all()
+def list_items(min_quantity: int | None = Query(None, ge=0)) -> list[Item]:
+    items = store.list_all()
+    if min_quantity is not None:
+        items = [item for item in items if item.quantity >= min_quantity]
+    return items
 
 
 @app.get("/items/{id}", response_model=Item)
