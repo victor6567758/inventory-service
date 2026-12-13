@@ -1,0 +1,17 @@
+{
+  "issue": 20,
+  "acceptance_criteria": [
+    {
+      "id": "AC-1",
+      "text": "GET /items?min_quantity=N returns only items whose quantity is greater than or equal to N"
+    },
+    {
+      "id": "AC-2",
+      "text": "GET /items without min_quantity still returns every item"
+    },
+    {
+      "id": "AC-3",
+      "text": "A negative min_quantity returns status 422"
+    }
+  ]
+}
