@@ -36,3 +36,9 @@ def adjust_item_stock(id: int = Path(..., title="Item ID"), delta: ItemAdjust = 
     
     updated_item = store.update_quantity(id, new_quantity)
     return updated_item
+
+
+@app.get("/items/low-stock", response_model=list[Item])
+def get_low_stock(threshold: int = 5) -> list[Item]:
+    low_stock_items = [item for item in store.list_all() if item.quantity <= threshold]
+    return sorted(low_stock_items, key=lambda item: item.quantity)
